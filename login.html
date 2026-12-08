@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Sign in — Daylight</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <script type="module" src="auth-pages.js"></script>
+</head>
+<body class="auth-body" data-auth-page="login">
+  <main class="auth-layout">
+    <section class="auth-card" aria-labelledby="auth-heading">
+      <a class="auth-brand" href="login.html"><span class="auth-brand-mark" aria-hidden="true">✳</span>daylight</a>
+      <h1 class="auth-heading" id="auth-heading">Welcome back</h1>
+      <p class="auth-intro">Sign in to continue to your Daylight workspace.</p>
+      <div class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></div>
+      <form class="auth-form" id="login-form" novalidate>
+        <label class="auth-field" for="login-email">Email address
+          <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        </label>
+        <div class="auth-field">
+          <label for="login-password">Password</label>
+          <span class="password-control">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Show password">Show</button>
+          </span>
+        </div>
+        <div class="auth-options">
+          <label class="auth-remember"><input id="remember-me" name="remember" type="checkbox" checked> Remember me</label>
+          <a class="auth-link" href="forgot-password.html">Forgot password?</a>
+        </div>
+        <button class="primary-button auth-submit" id="login-submit" type="submit" disabled>
+          <span class="auth-spinner" hidden></span><span data-submit-label>Sign in</span>
+        </button>
+      </form>
+      <p class="auth-switch">New to Daylight? <a class="auth-link" href="register.html">Create an account</a></p>
+      <p class="auth-config-note">Your password is handled by Firebase Authentication and is never saved in browser storage.</p>
+    </section>
+  </main>
+</body>
+</html>

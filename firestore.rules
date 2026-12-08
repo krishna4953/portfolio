@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsUser(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validProfile() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['name', 'email', 'role', 'team'])
+        && data.keys().hasAll(['name', 'email', 'role', 'team'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 80
+        && data.email is string && data.email.size() <= 254
+        && data.email == request.auth.token.email
+        && data.role is string && data.role.size() <= 80
+        && data.team is string && data.team.size() <= 80;
+    }
+
+    function validTask() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'title', 'description', 'category', 'dueDate', 'priority',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'title', 'description', 'category', 'dueDate', 'priority',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 120
+        && data.description is string && data.description.size() <= 2000
+        && data.category is string && data.category.size() <= 60
+        && data.dueDate is string && data.dueDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.priority in ['high', 'medium', 'low']
+        && data.status in ['todo', 'in-progress', 'completed']
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && data.updatedAt is string && data.updatedAt.size() <= 40;
+    }
+
+    match /users/{userId} {
+      allow read: if ownsUser(userId);
+      allow create, update: if ownsUser(userId) && validProfile();
+      allow delete: if false;
+
+      match /tasks/{taskId} {
+        allow read, delete: if ownsUser(userId);
+        allow create, update: if ownsUser(userId) && validTask();
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>My profile — Daylight</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <script type="module" src="profile-page.js"></script>
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <section class="auth-card profile-card" aria-labelledby="profile-heading">
+      <a class="auth-brand" href="daylight.html"><span class="auth-brand-mark" aria-hidden="true">✳</span>daylight</a>
+      <h1 class="auth-heading" id="profile-heading">My profile</h1>
+      <p class="auth-intro">Your account identity and workspace details.</p>
+      <div class="auth-message" id="profile-message" role="status" aria-live="polite" hidden></div>
+      <div class="account-summary" id="account-summary" hidden>
+        <div class="account-avatar" id="account-avatar" aria-hidden="true">U</div>
+        <div><div class="account-name" id="account-name"></div><div class="account-email" id="account-email"></div></div>
+      </div>
+      <form class="auth-form" id="account-form" novalidate hidden>
+        <label class="auth-field" for="account-name-input">Full name
+          <input id="account-name-input" name="name" type="text" autocomplete="name" maxlength="80" required>
+        </label>
+        <label class="auth-field" for="account-email-input">Registered email
+          <input id="account-email-input" name="email" type="email" readonly>
+        </label>
+        <label class="auth-field" for="account-role-input">Role
+          <input id="account-role-input" name="role" type="text" maxlength="80">
+        </label>
+        <label class="auth-field" for="account-team-input">Team or workspace
+          <input id="account-team-input" name="team" type="text" maxlength="80">
+        </label>
+        <button class="primary-button auth-submit" id="profile-save" type="submit">
+          <span class="auth-spinner" hidden></span><span data-submit-label>Save profile</span>
+        </button>
+      </form>
+      <div class="auth-account-actions">
+        <a class="auth-link" href="daylight.html">← Back to dashboard</a>
+        <button class="danger-button" id="profile-logout" type="button">Log out</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+%PDF-1.4
+%PortfolioResume
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3345 >>
+stream
+0.06 0.12 0.24 rg BT /F2 21 Tf 46 748 Td (Ullankula Krishna Surya Sai) Tj ET
+0.09 0.41 0.9 rg BT /F2 10 Tf 46 728 Td (Aspiring Software Engineer | CSE \(IoT\)) Tj ET
+0.15 0.22 0.32 rg BT /F1 9 Tf 46 710 Td (India  |  krishnasuryasai@gmail.com  |  +91-8185055495) Tj ET
+0.35 0.42 0.53 rg BT /F1 8 Tf 46 695 Td (linkedin.com/in/u-krishna-surya-sai-5656432ba9) Tj ET
+0.09 0.41 0.9 rg BT /F2 10 Tf 46 674 Td (PROFILE) Tj ET
+0.82 0.87 0.93 RG 46 669 m 566 669 l S
+0.15 0.22 0.32 rg BT /F1 8.5 Tf 46 656 Td (Computer Science and Engineering graduate specializing in the Internet of Things, interested in software development, AI/ML and IoT.) Tj ET
+0.15 0.22 0.32 rg BT /F1 8.5 Tf 46 643 Td (Enjoys developing practical technology solutions by combining hardware and software.) Tj ET
+0.09 0.41 0.9 rg BT /F2 10 Tf 46 620 Td (EDUCATION) Tj ET
+0.82 0.87 0.93 RG 46 615 m 566 615 l S
+0.15 0.22 0.32 rg BT /F2 9 Tf 46 602 Td (B.Tech, CSE \(IoT\)  |  Raghu Engineering College  |  2022-2026  |  CGPA: 7.93) Tj ET
+0.15 0.22 0.32 rg BT /F1 8.5 Tf 46 585 Td (Intermediate  |  Narayana Junior College  |  2020-2022  |  82.8%) Tj ET
+0.15 0.22 0.32 rg BT /F1 8.5 Tf 46 570 Td (SSC  |  Lorvens School  |  2019-2020  |  87.16%) Tj ET
+0.09 0.41 0.9 rg BT /F2 10 Tf 46 547 Td (EXPERIENCE) Tj ET
+0.82 0.87 0.93 RG 46 542 m 566 542 l S
+0.15 0.22 0.32 rg BT /F2 9 Tf 46 529 Td (AI/ML Intern  |  EduSkills Foundation  |  April 2025-June 2025) Tj ET
+0.15 0.22 0.32 rg BT /F1 8.5 Tf 46 512 Td (Experience in real-world data preparation, machine learning models, testing and teamwork.) Tj ET
+0.09 0.41 0.9 rg BT /F2 10 Tf 46 489 Td (PROJECT) Tj ET
+0.82 0.87 0.93 RG 46 484 m 566 484 l S
+0.15 0.22 0.32 rg BT /F2 9 Tf 46 471 Td (IoT-Based Health Monitoring System) Tj ET
+0.15 0.22 0.32 rg BT /F1 8.2 Tf 46 455 Td (ESP32, MAX30102, LM35, Firebase, HTML, CSS and JavaScript. Heart rate, SpO2 and body temperature) Tj ET
+0.15 0.22 0.32 rg BT /F1 8.2 Tf 46 441 Td (monitoring with a live dashboard, automated alerts and Firebase integration.) Tj ET
+0.09 0.41 0.9 rg BT /F2 10 Tf 46 418 Td (SKILLS) Tj ET
+0.82 0.87 0.93 RG 46 413 m 566 413 l S
+0.15 0.22 0.32 rg BT /F1 8.3 Tf 46 400 Td (Programming: Python, C, Java, MySQL  |  Web & Design: HTML, CSS, Canva, Power BI) Tj ET
+0.15 0.22 0.32 rg BT /F1 8.3 Tf 46 385 Td (Tools: VS Code, GitHub, Jupyter Notebook) Tj ET
+0.15 0.22 0.32 rg BT /F1 8.3 Tf 46 370 Td (Coursework: Operating Systems, Computer Networks, IoT, Software Engineering) Tj ET
+0.15 0.22 0.32 rg BT /F1 8.3 Tf 46 355 Td (Strengths: Communication, Leadership, Teamwork, Adaptability, Creativity, Critical Thinking) Tj ET
+0.09 0.41 0.9 rg BT /F2 10 Tf 46 332 Td (CERTIFICATIONS) Tj ET
+0.82 0.87 0.93 RG 46 327 m 566 327 l S
+0.15 0.22 0.32 rg BT /F1 7.8 Tf 46 314 Td (Computer Networking \(EduSkills Foundation\)  |  AWS Cloud Architecture  |  Go for Gold Contest \(Accenture\)) Tj ET
+0.15 0.22 0.32 rg BT /F1 7.8 Tf 46 299 Td (Generative AI Model Workshop \(NxtWave\)  |  DevOps \(ExcelR\)  |  The Joy of Computing Using Python \(NPTEL\)) Tj ET
+0.09 0.41 0.9 rg BT /F2 10 Tf 46 275 Td (LEADERSHIP) Tj ET
+0.82 0.87 0.93 RG 46 270 m 566 270 l S
+0.15 0.22 0.32 rg BT /F2 9 Tf 46 257 Td (Multi-Media Lead  |  REC CSI Unit  |  November 2023-October 2025) Tj ET
+0.82 0.87 0.93 RG 46 42 m 566 42 l S
+0.45 0.52 0.62 rg BT /F1 7 Tf 46 27 Td (Ullankula Krishna Surya Sai) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000026 00000 n 
+0000000075 00000 n 
+0000000132 00000 n 
+0000000268 00000 n 
+0000000338 00000 n 
+0000000413 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3809
+%%EOF
