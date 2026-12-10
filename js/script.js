@@ -18,18 +18,33 @@ siteNav.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", closeMenu);
 });
 
+const sectionNavLinks = [...siteNav.querySelectorAll('a[href^="#"]')];
+const navSections = [...document.querySelectorAll("main > section[id], #certifications")];
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      sectionNavLinks.forEach((link) => {
+        if (link.hash === `#${entry.target.id}`) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    });
+  }, { rootMargin: "-25% 0px -65% 0px" });
+  navSections.forEach((section) => sectionObserver.observe(section));
+}
+
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   closeMenu();
-  const feedbackDialog = document.querySelector("#contact-feedback-dialog");
-  if (feedbackDialog instanceof HTMLDialogElement && feedbackDialog.open) {
-    feedbackDialog.close();
-  }
+  document.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
 });
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const typingTarget = document.querySelector(".typing-text");
-const phrases = ["Software Developer", "IoT Enthusiast", "AI/ML Enthusiast"];
+const phrases = ["Software Intern", "IoT Enthusiast", "AI/ML Enthusiast"];
 
 if (prefersReducedMotion) {
   typingTarget.textContent = phrases[0];
@@ -100,6 +115,96 @@ document.querySelector("[data-project-close]").addEventListener("click", () => {
 projectDialog.addEventListener("click", (event) => {
   if (event.target === projectDialog) projectDialog.close();
 });
+
+const experienceDialog = document.querySelector("#experience-dialog");
+const experienceTitle = experienceDialog.querySelector("[data-experience-title]");
+const experienceType = experienceDialog.querySelector("[data-experience-type]");
+const experienceMeta = experienceDialog.querySelector("[data-experience-meta]");
+const experienceDescription = experienceDialog.querySelector("[data-experience-description]");
+const experienceTags = experienceDialog.querySelector("[data-experience-tags]");
+const certificationDialog = document.querySelector("#certification-dialog");
+const certificationTitle = certificationDialog.querySelector("[data-cert-title]");
+const certificationIssuer = certificationDialog.querySelector("[data-cert-issuer]");
+
+function openInteractiveCard(card) {
+  if (card.hasAttribute("data-experience-open")) {
+    experienceTitle.textContent = `${card.dataset.role} — ${card.dataset.organization}`;
+    experienceType.textContent = card.dataset.type;
+    experienceMeta.textContent = card.dataset.date;
+    experienceDescription.textContent = card.dataset.description;
+    experienceTags.replaceChildren(
+      ...card.dataset.tags.split("|").map((tag) => {
+        const element = document.createElement("span");
+        element.textContent = tag;
+        return element;
+      })
+    );
+    experienceDialog.showModal();
+    return;
+  }
+
+  certificationTitle.textContent = card.dataset.title;
+  certificationIssuer.textContent = card.dataset.issuer
+    ? `Issued by ${card.dataset.issuer}.`
+    : "The issuing organization was not listed.";
+  certificationDialog.showModal();
+}
+
+document.querySelectorAll(".interactive-card").forEach((card) => {
+  card.addEventListener("click", () => openInteractiveCard(card));
+  card.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    openInteractiveCard(card);
+  });
+});
+
+document.querySelectorAll("[data-dialog-close]").forEach((button) => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+
+[experienceDialog, certificationDialog].forEach((dialog) => {
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
+const welcomeDialog = document.querySelector("#welcome-dialog");
+function markWelcomeSeen() {
+  try {
+    window.localStorage.setItem("krishna-portfolio-welcome-seen", "true");
+  } catch (error) {
+    console.warn("Could not save the welcome dialog preference:", error);
+  }
+}
+
+document.querySelector("[data-welcome-close]").addEventListener("click", () => {
+  markWelcomeSeen();
+  welcomeDialog.close();
+});
+document.querySelector("[data-welcome-explore]").addEventListener("click", () => {
+  markWelcomeSeen();
+  welcomeDialog.close();
+});
+welcomeDialog.addEventListener("click", (event) => {
+  if (event.target === welcomeDialog) {
+    markWelcomeSeen();
+    welcomeDialog.close();
+  }
+});
+welcomeDialog.addEventListener("close", markWelcomeSeen, { once: true });
+
+let hasSeenWelcome = false;
+try {
+  hasSeenWelcome = window.localStorage.getItem("krishna-portfolio-welcome-seen") === "true";
+} catch (error) {
+  console.warn("Could not read the welcome dialog preference:", error);
+}
+if (!hasSeenWelcome) {
+  window.setTimeout(() => {
+    if (!welcomeDialog.open) welcomeDialog.showModal();
+  }, 700);
+}
 
 const contactForm = document.querySelector("#contact-form");
 const contactFeedbackDialog = document.querySelector("#contact-feedback-dialog");
